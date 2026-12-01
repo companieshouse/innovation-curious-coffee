@@ -5,9 +5,6 @@ locals {
   global_prefix               = "global-${var.environment}" 
   service_name                = "innovation-curious-coffee" 
  
-  stack_secrets_path          = "applications/${var.aws_profile}/${var.environment}/${local.stack_name}-stack" 
-  service_secrets_path        = "${local.stack_secrets_path}/innovation-curious-coffee" 
-
   container_port              = "3000" # default node port required here until prod docker container is built allowing port change via env var
   docker_repo                 = "innovation-curious-coffee" 
   kms_alias                   = "alias/${var.aws_profile}/environment-services-kms" 
@@ -17,7 +14,7 @@ locals {
   lb_listener_paths               = "/curiouscoffee"
 
   healthcheck_path            = "/dashboard/healthcheck" ## placeholder waiting for dev to confirm
-  healthcheck_matcher         = "200" ## placeholder waiting for dev to confirm
+  healthcheck_matcher         = "200"
 
   vpc_name                    = local.stack_secrets["vpc_name"] 
   application_subnet_ids      = data.aws_subnets.application.ids 
@@ -27,7 +24,6 @@ locals {
   use_set_environment_files   = var.use_set_environment_files 
 
   app_environment_filename      = "innovation-curious-coffee.env" 
-  app_environment_filename_test = "innovation-curious-coffee-test.env" ## do we need to remove this test also
 
   # Secrets
   stack_secrets               = jsondecode(data.vault_generic_secret.stack_secrets.data_json) 
@@ -59,6 +55,11 @@ locals {
   task_secrets = concat(local.global_secret_list,local.service_secret_list,[
   ])
 
+  # TASK ENVIRONMENT: GLOBAL SECRET Version + SERVICE SECRET Version
+  task_environment = concat(local.ssm_global_version_map,local.ssm_service_version_map,[
+    { "name": "NODE_PORT", "value": "${local.container_port}" }
+  ])
+
   # GLOBAL: create a map of secret name and secret version to pass into ecs service module
   ssm_global_version_map = [
     for sec in data.aws_ssm_parameter.global_secret : {
@@ -72,9 +73,4 @@ locals {
       name = "${replace(upper(local.service_name), "-", "_")}_${var.ssm_version_prefix}${replace(upper(basename(sec.name)), "-", "_")}", value = sec.version
     }
   ]
-
-  # TASK ENVIRONMENT: GLOBAL SECRET Version + SERVICE SECRET Version
-  task_environment = concat(local.ssm_global_version_map,local.ssm_service_version_map,[
-    { "name": "NODE_PORT", "value": "${local.container_port}" }
-  ])
 }
