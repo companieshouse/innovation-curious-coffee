@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Start script for overseas entities web
+# Start script for Innovation Curious Coffee
 
 PORT=3000
 
