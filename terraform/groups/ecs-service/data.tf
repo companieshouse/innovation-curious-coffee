@@ -33,12 +33,12 @@ data "aws_iam_role" "ecs_cluster_iam_role" {
   name = "${local.name_prefix}-ecs-task-execution-role"
 }
 
-data "aws_lb" "dev_tools" {
+data "aws_lb" "service_lb" {
   name = local.lb_name
 }
 
-data "aws_lb_listener" "dev_tools_listener" {
-  load_balancer_arn = data.aws_lb.dev_tools.arn
+data "aws_lb_listener" "service_lb_listener" {
+  load_balancer_arn = data.aws_lb.service_lb.arn
   port = 443
 }
 
@@ -62,4 +62,8 @@ data "aws_ssm_parameters_by_path" "global_secrets" {
 data "aws_ssm_parameter" "global_secret" {
   for_each = toset(data.aws_ssm_parameters_by_path.global_secrets.names)
   name     = each.key
+}
+// --- s3 bucket for shared services config ---
+data "vault_generic_secret" "shared_s3" {
+    path = "aws-accounts/shared-services/s3
 }
