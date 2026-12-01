@@ -69,6 +69,16 @@ variable "service_autoscale_target_value_cpu" {
   description = "Target CPU percentage for the ECS Service to autoscale on"
   default     = 50 # 100 disables autoscaling using CPU as a metric
 }
+variable "service_autoscale_scale_in_cooldown" {
+  type        = number
+  description = "Cooldown in seconds for ECS Service scale in (run fewer tasks)"
+  default     = 300
+}
+variable "service_autoscale_scale_out_cooldown" {
+  type        = number
+  description = "Cooldown in seconds for ECS Service scale out (add more tasks)"
+  default     = 300
+}
 variable "service_scaledown_schedule" {
   type        = string
   description = "The schedule to use when scaling down the number of tasks to zero."
@@ -113,6 +123,6 @@ variable "use_set_environment_files" {
 
 variable "innovation_curious_coffee_version" {
   type        = string
-  description = "The version of the innovation-curious-coffee container to run." #updated to reflect our repo
+  description = "The version of the innovation-curious-coffee container to run." 
 }
 
