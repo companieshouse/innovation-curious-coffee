@@ -28,7 +28,7 @@ module "ecs-service" {
   ecs_cluster_id                      = data.aws_ecs_cluster.ecs_cluster.id
   task_execution_role_arn             = data.aws_iam_role.ecs_cluster_iam_role.arn
   health_check_grace_period_seconds   = 240
-  healthcheck_healthy_threshold_count = "2"
+  healthcheck_healthy_threshold = "2"
 
   # Load balancer configuration
   lb_listener_arn                 = data.aws_lb_listener.service_lb_listener.arn
@@ -77,10 +77,9 @@ module "ecs-service" {
 
 
 module "secrets" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/secrets?ref=1.0.454"
+  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.454"
 
   name_prefix = "${local.service_name}-${var.environment}"
-  environment = var.environment
   kms_key_id  = data.aws_kms_key.kms_key.id
   secrets     = nonsensitive(local.service_secrets)
 }

@@ -1,5 +1,5 @@
 data "vault_generic_secret" "stack_secrets" {
-  path = local.stack_secrets_path
+  path = "applications/${var.aws_profile}/${var.environment}/${local.stack_name}-stack"
 }
 
 data "aws_kms_key" "kms_key" {
@@ -7,7 +7,7 @@ data "aws_kms_key" "kms_key" {
 }
 
 data "vault_generic_secret" "service_secrets" {
-  path = local.service_secrets_path
+  path = "applications/${var.aws_profile}/${var.environment}/${local.stack_name}-stack/${local.service_name}"
 }
 
 data "aws_vpc" "vpc" {
@@ -65,5 +65,5 @@ data "aws_ssm_parameter" "global_secret" {
 }
 // --- s3 bucket for shared services config ---
 data "vault_generic_secret" "shared_s3" {
-    path = "aws-accounts/shared-services/s3
+    path = "aws-accounts/shared-services/s3"
 }

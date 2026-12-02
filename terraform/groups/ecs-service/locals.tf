@@ -11,7 +11,7 @@ locals {
   lb_name                     = "alb-${var.environment}-dev-tools" 
 
   lb_listener_rule_priority       = 20
-  lb_listener_paths               = "/curiouscoffee"
+  lb_listener_paths               = ["/curiouscoffee"]
 
   healthcheck_path            = "/dashboard/healthcheck" ## placeholder waiting for dev to confirm
   healthcheck_matcher         = "200"
