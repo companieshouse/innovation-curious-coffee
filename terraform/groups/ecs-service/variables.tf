@@ -125,4 +125,3 @@ variable "innovation_curious_coffee_version" {
   type        = string
   description = "The version of the innovation-curious-coffee container to run." 
 }
-
