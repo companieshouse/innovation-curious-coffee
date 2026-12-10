@@ -16,7 +16,7 @@ export default class AdminService {
             logger.info('Password validated');
 
             res.locals.session.user = true;
-            return res.redirect('/');
+            return res.redirect(config.app.basePath + '/');
         } else {
             logger.info('Invalid password, rendering page: admin');
             return res.render('admin', {

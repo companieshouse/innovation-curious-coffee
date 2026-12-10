@@ -8,6 +8,7 @@ import oops from './error';
 import register from './registration/register';
 import verify from './verify';
 import admin from './admin';
+import adminMiddleware from './admin/middleware';
 import match from './admin/match';
 import cleanup from './admin/match/cleanup';
 import edit from './admin/match/edit';
@@ -20,7 +21,7 @@ import participantsByDepartment from './stats/participantsByDepartment';
 
 const router = express.Router();
 
-router.use('/curiouscoffee', homepage);
+router.use('/', homepage);
 
 router.use('/deregister', deregister);
 router.use('/faq', faq);
@@ -29,7 +30,7 @@ router.use('/oops', oops);
 router.use('/register', register);
 router.use('/verify', verify);
 
-router.use('/admin', admin);
+router.use('/admin', adminMiddleware, admin);
 
 router.use('/admin/matches/match', match);
 router.use('/admin/matches/all', matched);

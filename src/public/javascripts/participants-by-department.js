@@ -1,7 +1,7 @@
 $(document).ready(function() {
 
     var jsonData = $.getJSON({
-        url: '/stats/participantsByDepartment/data',
+        url: document.body.dataset.basePath + '/stats/participantsByDepartment/data',
         dataType: 'json'
     }).done(function(results) {
         

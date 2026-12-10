@@ -2,7 +2,7 @@ extends layout
 
 block content
     h1(class='text-center')
-        img(src='/icons/coffee.svg' width='50' height='50' class='rotate')
+        img(src=basePath + '/icons/coffee.svg' width='50' height='50' class='rotate')
         = 'Match'
 
     div(class='row align-items-center')
@@ -14,7 +14,7 @@ block content
                     | from other departments. Any participants who do not get matched with
                     | other users will miss this round of #CuriousCoffee. 
 
-    form(method='POST' action='/admin/matches/match')
+    form(method='POST' action=basePath + '/admin/matches/match')
         div(class='row')
             div(class='col-sm-4')
             div(class='col-sm-2')

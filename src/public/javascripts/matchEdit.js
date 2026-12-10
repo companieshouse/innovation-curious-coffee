@@ -1,8 +1,7 @@
 $(document).ready(function() {
     $('#email1').on('change', function() {
 
-        var x = '/match-edit/data/' + this.value;
-        console.log(x);
+        var x = document.body.dataset.basePath + '/admin/matches/edit/data/' + encodeURIComponent(this.value);
 
         var jsonData = $.getJSON({
             url: x,
@@ -18,8 +17,7 @@ $(document).ready(function() {
 
     $('#email2').on('change', function() {
 
-        var x = '/match-edit/data/' + this.value;
-        console.log(x);
+        var x = document.body.dataset.basePath + '/admin/matches/edit/data/' + encodeURIComponent(this.value);
 
         var jsonData = $.getJSON({
             url: x,

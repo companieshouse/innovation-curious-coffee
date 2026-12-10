@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import logger from "../logger";
+import config from "../config";
 
 declare module "express-session" {
     interface SessionData {
@@ -12,17 +13,17 @@ export default function validate(
     res: Response,
     next: NextFunction
 ): void {
-    if (req.originalUrl.startsWith("/admin/")) {
+    if (req.path !== "/") {
         logger.info("Validating session for admin routes");
 
         if (!req.session) {
             logger.info("No session found, redirecting to: admin");
-            return res.redirect("/admin");
+            return res.redirect(config.app.basePath + "/admin");
         }
 
         if (!req.session.user) {
             logger.info("No user found in session, redirecting to: admin");
-            return res.redirect("/admin");
+            return res.redirect(config.app.basePath + "/admin");
         }
     }
 

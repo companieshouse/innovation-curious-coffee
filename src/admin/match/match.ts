@@ -3,6 +3,7 @@ import {Request, Response} from 'express';
 import Match from '../../models/match';
 import ParticipantImpl, {Participant} from '../../participant/ParticipantModel';
 import logger from '../../logger';
+import config from '../../config';
 
 function shuffle(array: Array<Participant>): Array<Participant> {
     let currentIndex = array.length, temporaryValue, randomIndex;
@@ -115,5 +116,5 @@ export async function post(req: Request, res: Response): Promise<void> {
         }
     }
 
-    return res.redirect('/');
+    return res.redirect(config.app.basePath + '/');
 }

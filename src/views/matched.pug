@@ -2,7 +2,7 @@ extends layout
 
 block content
     h1(class='text-center') 
-        img(src='/icons/coffee.svg' width='50' height='50' class='rotate')
+        img(src=basePath + '/icons/coffee.svg' width='50' height='50' class='rotate')
         = 'Matched participants'
 
     table(class='table table-striped' data-toggle='table')
@@ -20,6 +20,6 @@ block content
                 td= match.person_2.name
                 td= match.person_2.department
                 td
-                    a(href='/admin/matches/edit/' + match._id) Edit
+                    a(href=basePath + '/admin/matches/edit/' + match._id) Edit
 
-    script(src='/javascripts/jquery.min.js')
+    script(src=basePath + '/javascripts/jquery.min.js')

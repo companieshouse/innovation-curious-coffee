@@ -3,7 +3,7 @@ extends layout
 block content
     div(class='container center-div')
         h1(class='text-center')
-            img(src='/icons/coffee.svg' width='50' height='50' class='rotate')
+            img(src=basePath + '/icons/coffee.svg' width='50' height='50' class='rotate')
             = 'FAQ'
 
         div(class='row align-items-center')
@@ -106,7 +106,7 @@ block content
             div(class='col-sm-2')
             div(class='col-sm-8')
                 span 
-                    | If you have any other questions, please use the #[a(href='/feedback') feedback] option or get in touch
+                    | If you have any other questions, please use the #[a(href=basePath + '/feedback') feedback] option or get in touch
             div(class='col-sm-2')
         div(class='row align-items-center')
             div(class='col-sm-2')
