@@ -3,7 +3,7 @@ extends layout
 block content
   div(class='container center-div')
     h1(class='text-center')
-      img(src='/icons/coffee.svg' width='50' height='50' class='rotate')
+      img(src=basePath + '/icons/coffee.svg' width='50' height='50' class='rotate')
       = '#CuriousCoffee'
     div(class='row')
       div(class='col-sm-2')
@@ -11,8 +11,8 @@ block content
         span
           | #CuriousCoffee is an initiative to empower you to be bold, be curious, 
           | and to meet new people from other departments within Companies House.
-          | To get started, just click #[a(href='/register') Register].
-          | To view the FAQs, simply click #[a(href='/faq') FAQ].
+          | To get started, just click #[a(href=basePath + '/register') Register].
+          | To view the FAQs, simply click #[a(href=basePath + '/faq') FAQ].
 
     br
     br

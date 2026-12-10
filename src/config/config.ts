@@ -1,5 +1,6 @@
 const config = {
     app: {
+        basePath: '/curiouscoffee',
         port: (process.env.APP_PORT as string)
     },
     db: {

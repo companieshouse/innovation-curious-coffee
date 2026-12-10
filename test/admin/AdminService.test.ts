@@ -60,7 +60,7 @@ describe("admin/AdminService", function () {
 
             expect(mockResponse.locals?.session?.user).to.equal(true);
             expect(mockResponse.redirect).to.have.been.calledOnce;
-            expect(mockResponse.redirect).to.have.been.calledWith("/");
+            expect(mockResponse.redirect).to.have.been.calledWith("/curiouscoffee/");
         });
 
         it("renders the admin page, setting the provided password and suitable error", function () {

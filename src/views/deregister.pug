@@ -3,7 +3,7 @@ extends layout
 block content
     div(class='container center-div')
         h1(class='text-center')
-            img(src='/icons/coffee.svg' width='50' height='50' class='rotate')
+            img(src=basePath + '/icons/coffee.svg' width='50' height='50' class='rotate')
             = 'Deregister'
         div(class='row')
             div(class='col-sm-2')
@@ -21,7 +21,7 @@ block content
                         | Warning: If you submit your email below, you will need to re-register at a
                         | later date to participate in #CuriousCoffee again.
 
-        form(class='form-horizontal' method='POST', action='/deregister' role='form')
+        form(class='form-horizontal' method='POST', action=basePath + '/deregister' role='form')
             div(class='form-group form-row align-items-center')
                 div(class='col-sm-2')
                 label(for='email' class='control-label col-sm-2 text-right') Email: 
@@ -38,8 +38,8 @@ block content
                 div(class='col-sm-2')
                     button(class='btn btn-primary custom-button' type='submit') Submit
     
-    script(src='/javascripts/jquery.min.js')
-    script(src='/javascripts/error-deregister.js')
+    script(src=basePath + '/javascripts/jquery.min.js')
+    script(src=basePath + '/javascripts/error-deregister.js')
 
 
 
