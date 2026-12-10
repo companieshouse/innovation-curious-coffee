@@ -81,9 +81,10 @@ The environment variables needed are below.
 With the Curious Coffee Long term docker-chs-development branch (feature/curious-coffee-do-not-merge) installed. Run the following commands to enable the Curious Coffee module and start it up.
 
 ``` bash
-chs-dev development enable curious-coffee
+chs-dev modules enable innovation-curious-coffee
 # if you are making changes locally
 chs-dev development enable curious-coffee
+# then run
 chs-dev up
 ```
 
