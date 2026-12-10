@@ -75,60 +75,20 @@ The environment variables needed are below.
 | NODE_ENV | string | Used to determine what environment is being run (dev, test, prod, etc) | `"dev"` |
 | AWS_REGION | string | Used to determine which AWS region to use | `"eu-west-1"` |
 
-## Deploy
 
-To deploy your own implementation of Curious Coffee:
+## Running with the "feature/curious-coffee-do-not-merge" branch of docker-chs-development
 
-``` bash
-git clone https://github.com/companieshouse/innovation-curious-coffee.git
-```
-
-Inside the directory:
+With the Curious Coffee Long term docker-chs-development branch (feature/curious-coffee-do-not-merge) installed. Run the following commands to enable the Curious Coffee module and start it up.
 
 ``` bash
-npm install
+chs-dev modules enable innovation-curious-coffee
+# if you are making changes locally
+chs-dev development enable curious-coffee
+# then run
+chs-dev up
 ```
 
-Build the contents and run:
-
-``` bash
-./run.sh
-```
-
-## Deploy with Docker
-
-Note: **Not currently used**
-
-To build the docker image, use the production docker file located at `docker/Dockerfile`.
-
-To build the docker image run the following command in the root of the repository:
-
-``` bash
-docker build -t curious-coffee -f docker/Dockerfile . 
-```
-
-To run the image as a container:
-
-``` bash
-source env_vars
-docker run --rm --it --env-file <(env) curious-coffee 
-```
-
-## Development testing with Docker
-
-[Docker compose](https://docs.docker.com/compose/) and [Tilt](https://tilt.dev/) are used to provide a mongo database instance as well as live reloading during development.
-
-First ensure both tools have been installed.
-Log in to docker eu-west-1
-Then in the root of the repository run:
-
-``` bash
-tilt up
-```
-
-This will start tilt, which in turn will start mongo, and an instance of [curious coffee](http://localhost:3000/).
-
-Anytime a file in src or views is changed, the new files will be copied into the container, and the app will restart.
+In Browser, go to [http://chs.local/curiouscoffee](http://chs.local/curiouscoffee)
 
 ## Use within Companies House
 
