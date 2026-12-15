@@ -9,13 +9,13 @@ import validator from 'express-validator';
 import config from './config';
 import connect from './db';
 import routes from './routes';
-import adminMiddleware from './admin/middleware';
 
 const app = express();
 const port = config.app.port;
 
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, '/views'));
+app.locals.basePath = config.app.basePath;
 
 app.use(bodyParser.urlencoded({
     extended: true
@@ -25,7 +25,7 @@ app.use(bodyParser.json());
 
 app.use(validator());
 
-app.use(express.static(path.join(__dirname + '/public')));
+app.use(config.app.basePath, express.static(path.join(__dirname + '/public'), { redirect: false }));
 
 app.use(session({secret: 'curious', resave: false, saveUninitialized: true}));
 
@@ -37,12 +37,10 @@ app.use(function(req, res, next) {
 
 app.use(flash());
 
-app.use(adminMiddleware);
-
 console.log("Connecting to mongo")
 connect();
 
-app.use('/', routes);
+app.use(config.app.basePath, routes);
 console.log(`Port: ${port}`)
 app.listen(port, () => {
     console.log('Listening on port ' + port);

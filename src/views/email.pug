@@ -2,7 +2,7 @@ extends layout
 
 block content
     h1(class='text-center') 
-        img(src='/icons/coffee.svg' width='50' height='50' class='rotate')
+        img(src=basePath + '/icons/coffee.svg' width='50' height='50' class='rotate')
         = 'Email matched participants'
 
     div(class='row align-items-center')
@@ -14,7 +14,7 @@ block content
                     | that they have been matched in the latest round of 
                     | #CuriousCoffee.
 
-    form(method='POST' action='/admin/matches/email')
+    form(method='POST' action=basePath + '/admin/matches/email')
         div(class='row')    
             div(class='col-sm-4')
             div(class='col-sm-2')

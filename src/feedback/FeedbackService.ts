@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import logger from '../logger';
 import { FeedbackRepository } from './FeedbackRepository';
+import config from '../config';
 
 export default class FeedbackService {
     constructor(private repository: FeedbackRepository) {
@@ -17,6 +18,6 @@ export default class FeedbackService {
         await this.repository.save(req.body.feedbackModel);
 
         req.flash('info', 'Thank you for your feedback!');
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     };
 }

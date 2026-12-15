@@ -69,7 +69,7 @@ describe("feedback/FeedbackService.ts", () => {
             expect(mockRequest.flash).to.have.been.calledWith("info", "Thank you for your feedback!");
 
             expect(mockResponse.redirect).to.have.been.calledOnce;
-            expect(mockResponse.redirect).to.have.been.calledWith("/");
+            expect(mockResponse.redirect).to.have.been.calledWith("/curiouscoffee/");
         });
     });
 });

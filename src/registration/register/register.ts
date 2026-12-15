@@ -71,7 +71,7 @@ export async function post(req: Request, res: Response): Promise<void> {
         //Don't attempt to do anything after this if we are in dev mode
         if (config.env === "dev") {
             logger.info("Devmode enabled; redirecing to /");
-            return res.redirect('/');
+            return res.redirect(config.app.basePath + '/');
         }
 
 
@@ -90,6 +90,6 @@ export async function post(req: Request, res: Response): Promise<void> {
         notify(params);
     
         req.flash('info', 'Thank you for registering for #CuriousCoffee. To complete registration, please verify with the link sent to you in an email.');
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     }
 }

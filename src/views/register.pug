@@ -3,10 +3,10 @@ extends layout
 block content
     div(class='container center-div')
         h1(class='text-center')
-            img(src='/icons/coffee.svg' width='50' height='50' class='rotate')
+            img(src=basePath + '/icons/coffee.svg' width='50' height='50' class='rotate')
             = 'Register'
         
-        form(class='form-horizontal' method='POST', action='/register' role='form')
+        form(class='form-horizontal' method='POST', action=basePath + '/register' role='form')
             div(class='form-group form-row align-items-center')
                 div(class='col-sm-2')
                 div(class='col-sm-2 pull-left text-right')
@@ -118,8 +118,8 @@ block content
                 div(class='col-sm-2')
                     button(class='btn btn-primary custom-button' type='submit') Register
 
-    script(src='/javascripts/jquery.min.js')
-    script(src='/javascripts/error-register.js')
-    script(src='/javascripts/popover.js')
+    script(src=basePath + '/javascripts/jquery.min.js')
+    script(src=basePath + '/javascripts/error-register.js')
+    script(src=basePath + '/javascripts/popover.js')
 
         
