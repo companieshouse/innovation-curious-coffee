@@ -21,12 +21,12 @@ export async function get(req: Request, res: Response): Promise<void> {
 
     if (decodedEmail.length === 0) {
         logger.info("Email is empty, redirecting to /");
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     }
 
     if (decodedSignature.length === 0) {
         logger.info("Signature is empty, redirecting to /");
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     }
 
     if (decodedSignature === config.verify.signature) {
@@ -42,7 +42,7 @@ export async function get(req: Request, res: Response): Promise<void> {
         // Don't attempt to do anything after this if we are in dev mode
         if (config.env === "dev") {
             logger.info("Devmode enabled; redirecing to /");
-            return res.redirect('/');
+            return res.redirect(config.app.basePath + '/');
         }
 
         logger.info("Sending verified email");
@@ -58,8 +58,8 @@ export async function get(req: Request, res: Response): Promise<void> {
         notify(params);
 
         req.flash('info', 'Congratulations! You have signed up for #CuriousCoffee. You will receive an email in due course matching you for your #CuriousCoffee');
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     } else {
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     }
 }

@@ -3,6 +3,7 @@ import {Request, Response} from 'express';
 import Match from '../../../models/match';
 import Participant from '../../../participant/ParticipantModel';
 import logger from '../../../logger';
+import config from '../../../config';
 
 export async function get(req: Request, res: Response): Promise<void> {
     logger.info('Rendering page: match-edit');
@@ -36,11 +37,11 @@ export async function post(req: Request, res: Response): Promise<void> {
     if (match1.email == match2.email) {
         logger.info("Match edit failed: emails are identical");
         req.flash('info', "You cannot match somebody with themselves!");
-        return res.redirect('/match-edit/' + req.params.id);
+        return res.redirect(config.app.basePath + '/admin/matches/edit/' + req.params.id);
     } else if (match1.department == match2.department) {
         logger.info("Match edit failed: departments are identical");
         req.flash('info', "You cannot match people within the same department");
-        return res.redirect('/match-edit/' + req.params.id);
+        return res.redirect(config.app.basePath + '/admin/matches/edit/' + req.params.id);
     } else {
         const match = await Match.findById(req.params.id);
 
@@ -68,7 +69,7 @@ export async function post(req: Request, res: Response): Promise<void> {
 
             req.flash('info', 'Match updated successfully. Please check the matched list to ensure there are no duplicates as a result of your change.');
         }
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     }
 }
 

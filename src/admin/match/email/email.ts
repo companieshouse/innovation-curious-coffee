@@ -16,7 +16,7 @@ export async function post(req: Request, res: Response): Promise<void> {
     //Don't attempt to do anything after this if we are in dev mode
     if (config.env === "dev") {
         logger.info("Devmode enabled; redirecing to /");
-        return res.redirect('/');
+        return res.redirect(config.app.basePath + '/');
     }
 
     const matches = await Match.find();
@@ -41,5 +41,5 @@ export async function post(req: Request, res: Response): Promise<void> {
         notify(params);
     });
 
-    return res.redirect('/');
+    return res.redirect(config.app.basePath + '/');
 }

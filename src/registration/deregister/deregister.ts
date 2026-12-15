@@ -2,6 +2,7 @@ import {Request, Response} from 'express';
 
 import Participant from '../../participant/ParticipantModel';
 import logger from '../../logger';
+import config from '../../config';
 
 export function get(req: Request, res: Response): void {
     logger.info("Rendering page: deregister");
@@ -48,5 +49,5 @@ export async function post(req: Request, res: Response): Promise<void> {
     logger.info("Participant deleted");
 
     req.flash('info', 'You have now deregistered. If you wish to get involved again, simply re-register.');
-    return res.redirect('/');
+    return res.redirect(config.app.basePath + '/');
 }

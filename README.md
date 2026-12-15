@@ -71,7 +71,7 @@ The environment variables needed are below.
 | DB_NAME | String | MongoDB db name | `"curious_coffee"` |
 | ADMIN_PASSWORD | String | Password for that admin site | `"test"` |
 | VERIFY_SIGNATURE | String | Signature to be appended to email before being Base64 encoded to generate unique verify link | `"test"` |
-| VERIFY_URL | String | Base URL to attach to verification email so user can verify their email | `"http://localhost:3000/verify"` |
+| VERIFY_URL | String | Full public verification URL prefix, including `/curiouscoffee/verify/` and its trailing slash; the token is appended to it | `"http://localhost:3000/curiouscoffee/verify/"` |
 | NODE_ENV | string | Used to determine what environment is being run (dev, test, prod, etc) | `"dev"` |
 | AWS_REGION | string | Used to determine which AWS region to use | `"eu-west-1"` |
 
@@ -89,6 +89,39 @@ chs-dev up
 ```
 
 In Browser, go to [http://chs.local/curiouscoffee](http://chs.local/curiouscoffee)
+
+### Application URL prefix
+
+All pages, form submissions, redirects, static assets and browser data requests
+are served under the fixed `/curiouscoffee` prefix. The application does not
+serve equivalent routes at the host root. For direct local access, use
+`http://localhost:3000/curiouscoffee/` (adjust the port to match `APP_PORT`).
+
+In docker-chs-development, set `VERIFY_URL` to
+`http://chs.local/curiouscoffee/verify/`. Keep the trailing slash because the
+application appends the verification token directly to this value.
+
+The docker-chs-development compose file
+`services/modules/innovation-curious-coffee/innovation-curious-coffee.docker-compose.yaml`
+must also be updated separately: change its healthcheck URL path from `/verify/`
+to `/curiouscoffee/`, keeping its existing container host and port. The homepage
+requires MongoDB to be responsive. `/verify/` without a token is not a health
+endpoint. This repository does not change that compose file.
+
+For AWS deployments, forward `/curiouscoffee` and all its subpaths to the
+application **without stripping the prefix**, including static assets. Set
+`VERIFY_URL` to `https://<public-host>/curiouscoffee/verify/` and update any
+load-balancer or container healthcheck to request `/curiouscoffee/`.
+
+### Build and test
+
+After installing dependencies with `npm ci`, run:
+
+```bash
+npm run build
+npm test
+npm run lint
+```
 
 ## Use within Companies House
 
