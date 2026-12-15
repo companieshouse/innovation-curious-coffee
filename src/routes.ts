@@ -20,7 +20,7 @@ import participantsByDepartment from './stats/participantsByDepartment';
 
 const router = express.Router();
 
-router.use('/', homepage);
+router.use('/curiouscoffee', homepage);
 
 router.use('/deregister', deregister);
 router.use('/faq', faq);
