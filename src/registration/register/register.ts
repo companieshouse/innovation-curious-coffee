@@ -1,4 +1,5 @@
 import {Request, Response} from 'express';
+import {validationResult} from 'express-validator';
 
 import config from '../../config';
 import {Email, Params, notify} from '../../notify';
@@ -13,16 +14,16 @@ export function get(req: Request, res: Response): void {
 export async function post(req: Request, res: Response): Promise<void> {
     logger.info("Attempting to register new participant");
 
-    const errors = req.validationErrors();
+    const errors = validationResult(req);
 
-    if (errors) {
+    if (!errors.isEmpty()) {
         logger.info("Errors in registration data, rendering page: register, with errors");
         res.render('register', {
             name: req.body.name,
             department: req.body.department,
             email: req.body.email,
             consent: req.body.consent,
-            errors: errors
+            errors: errors.array()
         });
 
         return;

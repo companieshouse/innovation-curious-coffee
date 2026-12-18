@@ -1,4 +1,5 @@
 import {Request, Response} from 'express';
+import {validationResult} from 'express-validator';
 
 import Participant from '../../participant/ParticipantModel';
 import logger from '../../logger';
@@ -11,14 +12,14 @@ export function get(req: Request, res: Response): void {
 
 export async function post(req: Request, res: Response): Promise<void> { 
     logger.info("Attempting to deregister participant");
-    const errors = req.validationErrors();
+    const errors = validationResult(req);
 
-    if (errors) {
+    if (!errors.isEmpty()) {
         logger.info("Errors in deregister form, rendering page: deregister, with errors");
 
         return res.render('deregister', {
             email: req.body.email,
-            errors: errors
+            errors: errors.array()
         });
     }
 

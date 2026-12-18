@@ -16,7 +16,7 @@ block content
                 div(class='col-sm-4 text-left')
                     if errors
                         for error in errors
-                            if error.param == 'name'
+                            if error.path == 'name'
                                     span(id='nameError')= error.msg
             
             div(class='form-group form-row align-items-center')
@@ -28,7 +28,7 @@ block content
                 div(class='col-sm-4 text-left')
                     if errors
                         for error in errors
-                            if error.param == 'email'
+                            if error.path == 'email'
                                     span(id='emailError')= error.msg
             
             div(class='form-group form-row align-items-center')
@@ -86,7 +86,7 @@ block content
                 div(class='col-sm-4 text-left')
                     if errors
                         for error in errors
-                            if error.param == 'department'
+                            if error.path == 'department'
                                     span(id='departmentError')= error.msg
 
             div(class='form-group form-row align-items-center')
@@ -110,7 +110,7 @@ block content
                 div(class='col-sm-4 text-center')
                     if errors
                         for error in errors
-                            if error.param == 'consent'
+                            if error.path == 'consent'
                                     span(id='consentError')= error.msg
             
             div(class='form-group form-row align-items-center')

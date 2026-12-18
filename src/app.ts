@@ -4,7 +4,6 @@ import flash from 'connect-flash';
 import mongoose from 'mongoose';
 import path from 'path';
 import session from 'express-session';
-import validator from 'express-validator';
 
 import config from './config';
 import connect from './db';
@@ -22,8 +21,6 @@ app.use(bodyParser.urlencoded({
 }));
 
 app.use(bodyParser.json());
-
-app.use(validator());
 
 app.use(config.app.basePath, express.static(path.join(__dirname + '/public'), { redirect: false }));
 

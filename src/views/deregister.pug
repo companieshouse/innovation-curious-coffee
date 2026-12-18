@@ -30,7 +30,7 @@ block content
                 div(class='col-sm-4 text-left')
                     if errors
                         for error in errors
-                            if error.param == 'email'
+                            if error.path == 'email'
                                     span(id="emailError")= error.msg
 
             div(class='form-group form-row align-items-center')

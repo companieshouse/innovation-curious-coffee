@@ -1,4 +1,4 @@
-import {check} from 'express-validator/check';
+import {check} from 'express-validator';
 
 function departmentValidation(value: string): boolean {
     if (value === "choose the department you belong to") {

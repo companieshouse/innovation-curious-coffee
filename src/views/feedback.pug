@@ -22,7 +22,7 @@ block content
                 div(class='col-sm-4 text-left')
                     if errors
                         for error in errors
-                            if error.param == 'feedbackModel.email'
+                            if error.path == 'feedbackModel.email'
                                     p#email_error(class='text-danger')= error.msg
 
             div(class='form-group form-row align-items-center')
@@ -33,7 +33,7 @@ block content
                 div(class='col-sm-4 text-left')
                     if errors
                         for error in errors
-                            if error.param == 'feedbackModel.feedback'
+                            if error.path == 'feedbackModel.feedback'
                                     p#feedback_error(class='text-danger')= error.msg
 
             div(class='form-group form-row align-items-center')
