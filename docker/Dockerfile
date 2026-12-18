@@ -1,5 +1,5 @@
 # Stage 1: Build the application
-FROM node:18 AS build
+FROM node:24 AS build
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ RUN echo "Build application"
 RUN npm run build
 
 # Stage 2: Create the final runtime image
-FROM node:18
+FROM node:24
 
 WORKDIR /app
 

@@ -192,7 +192,7 @@ describe('application base path', function () {
         const lookup = await send('/curiouscoffee/admin/matches/edit/data/test%40example.test', 'GET', '', cookie);
         expect(lookup.status).to.equal(200);
         expect(JSON.parse(lookup.body).data).to.include(person);
-        expect(find.calledWith({ email: participant.email })).to.equal(true);
+        expect((find as sinon.SinonStub).calledWith({ email: participant.email })).to.equal(true);
     });
 
     it('sends a usable prefixed verification link and redirects registration and verification', async function () {
@@ -217,7 +217,7 @@ describe('application base path', function () {
             const verified = await send(new URL(config.verify.url + token).pathname);
             expect(verified.status).to.equal(302);
             expect(verified.location).to.equal('/curiouscoffee/');
-            expect(update.calledWith({ email: 'test@example.test' }, { $set: { verify: true } })).to.equal(true);
+            expect((update as sinon.SinonStub).calledWith({ email: 'test@example.test' }, { $set: { verify: true } })).to.equal(true);
         } finally {
             config.env = previous.env;
             config.verify.url = previous.url;

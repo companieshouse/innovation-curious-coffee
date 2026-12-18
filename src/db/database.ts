@@ -7,12 +7,7 @@ export async function connect(): Promise<void> {
     logger.info("Server: " + config.db.url.server);
     logger.info("Port: " + config.db.url.port);
 
-    await mongoose.connect(config.db.url.server + config.db.url.port + "/" + config.db.name, {
-        useNewUrlParser: true,
-        useFindAndModify: false,
-        useUnifiedTopology: true,
-        useCreateIndex: true
-    });
+    await mongoose.connect(config.db.url.server + config.db.url.port + "/" + config.db.name);
 }
 
 mongoose.connection.on('error', function () {
